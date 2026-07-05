@@ -6,7 +6,7 @@ import { supabase } from "./supabase";
 import type { AppUser } from "./types";
 
 export interface SessionState {
-  /** Still resolving auth state — render a spinner. */
+  /** Still resolving auth state; render a spinner. */
   loading: boolean;
   session: Session | null;
   /** Allowlist row; null when signed in but NOT an invited internal user. */
@@ -15,7 +15,7 @@ export interface SessionState {
 
 /**
  * Client-side session for the static-export internal app. Auth gating happens
- * here for UX only — real enforcement is Postgres RLS (is_internal()).
+ * here for UX only; real enforcement is Postgres RLS (is_internal()).
  */
 export function useSession(): SessionState {
   const [state, setState] = useState<SessionState>({

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { BRAND, BRAND_LINES } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About — A Palm Beach County Renovation Studio",
+  title: "About Our Palm Beach County Renovation Studio",
   description:
-    "East Coast Creations is a family of brands: luxury renovation and flips, rental homes, and auto wholesale — built on craftsmanship and straight talk in Palm Beach County, Florida.",
+    "East Coast Creations is a family of brands: luxury renovation and flips, rental homes, and auto wholesale, built on craftsmanship and straight talk in Palm Beach County, Florida.",
   alternates: { canonical: "/about/" },
 };
 
@@ -26,14 +26,14 @@ export default function AboutPage() {
           <div className="space-y-6 text-sm leading-relaxed text-ink-soft sm:text-base">
             <p>
               {BRAND.name} began with a simple observation: most renovations in
-              South Florida are either beautiful or on-budget — rarely both. We
+              South Florida are either beautiful or on budget, rarely both. We
               built a studio to do both, pairing disciplined construction
               management with a design standard that holds up to the county's
               most demanding buyers.
             </p>
             <p>
               Today we operate two ways. For homeowners, we deliver design-build
-              renovations — kitchens, baths, additions, and whole-home
+              renovations: kitchens, baths, additions, and whole-home
               transformations. For our own portfolio and our investor partners,
               we acquire underloved properties, renovate them to our standard,
               and return them to the market.

@@ -111,8 +111,9 @@ function ProjectCard({ project }: { project: ProjectWithPhotos }) {
         <p className="mt-6 border-t border-line pt-4 text-xs leading-relaxed text-ink-soft">
           <span className="font-semibold uppercase tracking-wider text-accent">
             Scope
-          </span>{" "}
-          — {project.scope}
+          </span>
+          {": "}
+          {project.scope}
         </p>
       )}
     </article>
@@ -201,7 +202,7 @@ export function PortfolioGallery({ limit }: { limit?: number }) {
 
       {visible.length === 0 ? (
         <p className="border border-line bg-parchment p-8 text-center text-sm text-ink-soft">
-          No projects in this category yet — new work is published regularly.
+          No projects in this category yet. New work is published regularly.
         </p>
       ) : (
         <div className="grid gap-8 lg:grid-cols-2">

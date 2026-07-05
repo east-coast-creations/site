@@ -98,7 +98,7 @@ export function Pill({
 export function EditableCell({
   value,
   type = "text",
-  placeholder = "—",
+  placeholder = "–",
   onSave,
 }: {
   value: string;

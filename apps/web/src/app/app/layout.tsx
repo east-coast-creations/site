@@ -29,7 +29,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             The internal app requires a Supabase project. Add{" "}
             <code className="text-xs">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
             <code className="text-xs">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to{" "}
-            <code className="text-xs">apps/web/.env.local</code> — see{" "}
+            <code className="text-xs">apps/web/.env.local</code>. See{" "}
             <code className="text-xs">docs/setup.md</code>. The public site
             works without it.
           </p>

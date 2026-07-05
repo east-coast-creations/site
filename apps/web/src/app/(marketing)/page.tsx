@@ -12,33 +12,92 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const SERVICE_IMAGES: Record<string, string> = {
+  "full-renovation": "/images/exterior-seabrook.jpg",
+  "kitchen-bath": "/images/kitchen-flamingo.jpg",
+  additions: "/images/living-seabrook.jpg",
+  "whole-home-flips": "/images/pool-banyan.jpg",
+};
+
+const QUICK_ACTIONS = [
+  {
+    href: "/schedule/",
+    title: "Schedule a Consultation",
+    copy: "Walk your property with our team. We respond within one business day.",
+  },
+  {
+    href: "/portfolio/",
+    title: "View the Portfolio",
+    copy: "Finished work and design concepts across Palm Beach County.",
+  },
+  {
+    href: "/pay/",
+    title: "Make a Secure Payment",
+    copy: "Deposits and payment plans, handled securely through Stripe.",
+  },
+] as const;
+
 export default function HomePage() {
   return (
     <>
       <LocalBusinessJsonLd />
 
-      {/* Hero */}
-      <section className="border-b border-line bg-parchment">
-        <div className="container-luxe flex flex-col items-start gap-8 py-24 sm:py-32 lg:py-40">
-          <p className="eyebrow">Palm Beach County · Est. Florida</p>
-          <h1 className="max-w-3xl font-display text-4xl leading-tight sm:text-6xl lg:text-7xl">
-            Homes reimagined with{" "}
-            <span className="italic text-accent">restraint</span> and executed
-            without compromise.
-          </h1>
-          <p className="max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-            {BRAND.name} is a design-build renovation and flip studio serving
-            Palm Beach County. We take distinctive properties from tired to
-            timeless — for our clients, and for our own portfolio.
+      {/* Full-bleed hero */}
+      <section className="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-ink">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/exterior-seabrook.jpg"
+          alt="Coastal modern home in Palm Beach County at dusk"
+          className="absolute inset-0 h-full w-full object-cover"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/40 to-ink/70" />
+        <div className="container-luxe relative z-10 py-28 text-center text-cream">
+          <p className="text-xs font-semibold uppercase tracking-luxe text-accent-soft">
+            East Coast Creations · Palm Beach County
           </p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/contact/" className="btn-primary">
-              Request a Consultation
+          <h1 className="mx-auto mt-6 max-w-4xl font-display text-4xl leading-tight sm:text-6xl lg:text-7xl">
+            Where timeless homes begin.
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-cream/80 sm:text-lg">
+            Luxury renovation, design-build, and whole-home flips. From tired
+            to timeless, executed without compromise.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Link
+              href="/schedule/"
+              className="inline-flex items-center justify-center bg-cream px-8 py-4 text-sm font-medium tracking-wide text-ink transition-colors hover:bg-accent hover:text-cream"
+            >
+              Schedule a Consultation
             </Link>
-            <Link href="/portfolio/" className="btn-secondary">
-              View the Portfolio
+            <Link
+              href="/pay/"
+              className="inline-flex items-center justify-center border border-cream/50 px-8 py-4 text-sm font-medium tracking-wide text-cream transition-colors hover:border-accent hover:text-accent-soft"
+            >
+              Make a Payment
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Quick actions */}
+      <section className="border-b border-line bg-cream">
+        <div className="container-luxe grid gap-px overflow-hidden border-x border-line bg-line sm:grid-cols-3">
+          {QUICK_ACTIONS.map((action) => (
+            <Link
+              key={action.href}
+              href={action.href}
+              className="group bg-cream p-8 transition-colors hover:bg-parchment"
+            >
+              <h2 className="font-display text-xl">{action.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                {action.copy}
+              </p>
+              <span className="mt-4 inline-block text-xs font-semibold uppercase tracking-luxe text-accent group-hover:text-ink">
+                Continue →
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -63,30 +122,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Services overview */}
+      {/* Services overview with imagery */}
       <section className="border-y border-line bg-parchment py-24">
         <div className="container-luxe">
           <p className="eyebrow mb-3">What We Do</p>
           <h2 className="font-display text-3xl sm:text-4xl">
-            Three ways we work
+            Four ways we work
           </h2>
-          <div className="mt-12 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICES.map((service, index) => (
-              <div key={service.slug} className="bg-cream p-8">
-                <p className="font-display text-4xl text-accent/60">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-4 font-display text-xl">{service.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICES.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/#${service.slug}`}
+                className="group"
+              >
+                <div className="aspect-[4/5] overflow-hidden bg-line">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={SERVICE_IMAGES[service.slug] ?? "/images/kitchen-flamingo.jpg"}
+                    alt={service.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                </div>
+                <h3 className="mt-5 font-display text-xl group-hover:text-accent">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                   {service.blurb}
                 </p>
-              </div>
+              </Link>
             ))}
-          </div>
-          <div className="mt-10">
-            <Link href="/services/" className="btn-secondary">
-              Explore Services
-            </Link>
           </div>
         </div>
       </section>
@@ -117,7 +183,7 @@ export default function HomePage() {
               </li>
             ))}
             <li className="flex items-center gap-3 bg-cream px-6 py-5 text-sm italic text-ink-soft">
-              …and the communities in between.
+              and the communities in between.
             </li>
           </ul>
         </div>
@@ -128,7 +194,7 @@ export default function HomePage() {
         <div className="container-luxe text-center">
           <p className="eyebrow mb-6">Client Voices</p>
           <blockquote className="mx-auto max-w-3xl font-display text-2xl italic leading-relaxed sm:text-3xl">
-            “Client testimonials will appear here as projects complete — we
+            “Client testimonials will appear here as projects complete. We
             never publish reviews we haven't earned.”
           </blockquote>
           <p className="mt-6 text-xs uppercase tracking-luxe text-cream/50">

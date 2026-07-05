@@ -84,7 +84,7 @@ export default function DashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card
-          title="Spend vs Budget — Active Renovations"
+          title="Spend vs Budget · Active Renovations"
           actions={
             <Link href="/app/properties/" className="text-xs uppercase tracking-wider text-accent">
               All properties →

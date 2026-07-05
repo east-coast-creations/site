@@ -38,11 +38,11 @@ export const DEMO_PROJECTS: ProjectWithPhotos[] = [
   {
     id: "demo-4",
     slug: "private-residence-spa-bath",
-    title: "Private Residence — Spa Bath",
+    title: "Private Residence · Spa Bath",
     city: "Palm Beach County",
     summary:
       "A completed bathroom transformation, filmed the day we handed back the keys.",
-    scope: "Bathroom remodel — tile, glass, vanity, lighting, and fixtures.",
+    scope: "Bathroom remodel: tile, glass, vanity, lighting, and fixtures.",
     status: "completed",
     property_id: null,
     published: true,
@@ -67,7 +67,7 @@ export const DEMO_PROJECTS: ProjectWithPhotos[] = [
     summary:
       "A 1958 mid-century ranch reimagined with a chef's kitchen, spa baths, and seamless indoor-outdoor living.",
     scope:
-      "Full gut renovation — kitchen, two baths, impact windows and doors, white-oak flooring, landscape and pool deck.",
+      "Full gut renovation: kitchen, two baths, impact windows and doors, white-oak flooring, landscape and pool deck.",
     status: "design_concept",
     property_id: null,
     published: true,

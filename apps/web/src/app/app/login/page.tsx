@@ -23,7 +23,7 @@ export default function LoginPage() {
     const { error: authError } = await supabase.auth.signInWithOtp({
       email: parsed.data.email,
       options: {
-        // Static export — return the user to the internal app after the
+        // Static export: return the user to the internal app after the
         // magic link. Access is still gated by the app_users allowlist + RLS.
         emailRedirectTo: `${window.location.origin}${
           process.env.NEXT_PUBLIC_BASE_PATH ?? ""

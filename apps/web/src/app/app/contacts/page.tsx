@@ -51,14 +51,14 @@ export default function ContactsPage() {
       .from("contacts")
       .update(changes)
       .eq("id", id);
-    if (updateError) setError("A change failed to save — refresh before continuing.");
+    if (updateError) setError("A change failed to save. Refresh before continuing.");
   }
 
   async function addContact() {
     setAdding(true);
     const { data, error: insertError } = await supabase
       .from("contacts")
-      .insert({ name: "New contact — edit me", role: "other" })
+      .insert({ name: "New contact (edit me)", role: "other" })
       .select()
       .single();
     setAdding(false);

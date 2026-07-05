@@ -152,7 +152,7 @@ function PropertyDetail() {
                 <li key={tx.id} className="py-3">
                   <div className="flex items-center justify-between gap-3 text-sm">
                     <span className="font-medium">
-                      {labelize(tx.type)} — {formatUsd(tx.price)}
+                      {labelize(tx.type)} · {formatUsd(tx.price)}
                     </span>
                     <span className="text-xs text-ink-soft">{formatDate(tx.closing_date)}</span>
                   </div>
@@ -163,7 +163,7 @@ function PropertyDetail() {
                       tx.commission !== null && `Commission: ${formatUsd(tx.commission)}`,
                     ]
                       .filter(Boolean)
-                      .join(" · ") || "—"}
+                      .join(" · ") || "–"}
                   </p>
                   {tx.notes && <p className="mt-1 text-xs italic text-ink-soft">{tx.notes}</p>}
                 </li>
@@ -300,7 +300,7 @@ function PropertyDetail() {
 
       {showPayment && (
         <PaymentLinkForm
-          title={`Payment link — ${property.address}`}
+          title={`Payment link · ${property.address}`}
           propertyId={property.id}
           onClose={() => setShowPayment(false)}
         />

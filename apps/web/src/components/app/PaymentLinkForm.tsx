@@ -44,7 +44,7 @@ export function PaymentLinkForm({
     const { data: sessionData } = await supabase.auth.getSession();
     const token = sessionData.session?.access_token;
     if (!token) {
-      setServerError("Your session expired — sign in again.");
+      setServerError("Your session expired. Sign in again.");
       setState("idle");
       return;
     }
@@ -103,7 +103,7 @@ export function PaymentLinkForm({
         {state === "done" && url ? (
           <div className="space-y-4">
             <p className="text-sm text-ink-soft">
-              Checkout link created. Send it to the client — it opens a secure
+              Checkout link created. Send it to the client; it opens a secure
               Stripe-hosted page.
             </p>
             <div className="break-all border border-line bg-white p-3 text-xs">{url}</div>
@@ -190,7 +190,7 @@ export function PaymentLinkForm({
                 id="pl-description"
                 name="description"
                 className="field-input"
-                placeholder="Design deposit — 214 Flamingo Drive"
+                placeholder="Design deposit for 214 Flamingo Drive"
               />
               {errors.description && <p className="field-error">{errors.description}</p>}
             </div>

@@ -1,5 +1,5 @@
 -- ============================================================================
--- seed.sql — demo data so the app is reviewable immediately.
+-- seed.sql: demo data so the app is reviewable immediately.
 --
 -- Run AFTER migrations:
 --   supabase db push && psql "$DATABASE_URL" -f supabase/seed.sql
@@ -43,7 +43,7 @@ values
    '1520 Banyan Court', 'Delray Beach', '12-43-46-17-23-000-0450',
    'sold', 395000, 725000, 740000, 115000, 121300,
    '2025-08-02', '2025-09-09',
-   'Closed $9k over ask. Buyer agent relationship worth keeping — see contacts.');
+   'Closed $9k over ask. Buyer agent relationship worth keeping; see contacts.');
 
 update public.properties
    set listed_date = '2026-01-20', sold_date = '2026-03-02'
@@ -54,14 +54,14 @@ update public.properties
 -- ---------------------------------------------------------------------------
 insert into public.projects (id, slug, title, city, summary, scope, status, property_id, published, sort_order) values
   ('b2000000-0000-4000-8000-000000000004',
-   'private-residence-spa-bath', 'Private Residence — Spa Bath', 'Palm Beach County',
+   'private-residence-spa-bath', 'Private Residence · Spa Bath', 'Palm Beach County',
    'A completed bathroom transformation, filmed the day we handed back the keys.',
-   'Bathroom remodel — tile, glass, vanity, lighting, and fixtures.',
+   'Bathroom remodel: tile, glass, vanity, lighting, and fixtures.',
    'completed', null, true, 0),
   ('b2000000-0000-4000-8000-000000000001',
    'flamingo-drive-revival', 'Flamingo Drive Revival', 'West Palm Beach',
    'A 1958 mid-century ranch reimagined with a chef''s kitchen, spa baths, and seamless indoor-outdoor living.',
-   'Full gut renovation — kitchen, two baths, impact windows and doors, white-oak flooring, landscape and pool deck.',
+   'Full gut renovation: kitchen, two baths, impact windows and doors, white-oak flooring, landscape and pool deck.',
    'design_concept', 'a1000000-0000-4000-8000-000000000001', true, 1),
   ('b2000000-0000-4000-8000-000000000002',
    'seabrook-coastal-modern', 'Seabrook Coastal Modern', 'Jupiter',
@@ -76,7 +76,7 @@ insert into public.projects (id, slug, title, city, summary, scope, status, prop
 
 -- Finished-work media (site assets; replace with real uploads via /app/photos)
 insert into public.photos (project_id, storage_path, room, stage, pair_group, alt_text, published, sort_order) values
-  -- Private Residence — real completed-work video
+  -- Private Residence: real completed-work video
   ('b2000000-0000-4000-8000-000000000004', '/media/bathroom-reveal.mp4', 'bathroom', 'after', null, 'Video walkthrough of a completed bathroom renovation', true, 1),
   -- Flamingo Drive
   ('b2000000-0000-4000-8000-000000000001', '/images/kitchen-flamingo.jpg', 'kitchen', 'after', null, 'White oak and marble chef''s kitchen with brass accents', true, 1),
@@ -110,7 +110,7 @@ insert into public.property_contacts (property_id, contact_id, role, notes) valu
 -- Transactions
 -- ---------------------------------------------------------------------------
 insert into public.transactions (property_id, type, price, closing_date, title_company, lender, commission, notes) values
-  ('a1000000-0000-4000-8000-000000000001', 'purchase', 485000, '2026-03-14', 'Marsh Title & Escrow', 'Hard money — Shoreline Capital, 10.5%', 0, 'Closed in 21 days. Points: 2.'),
+  ('a1000000-0000-4000-8000-000000000001', 'purchase', 485000, '2026-03-14', 'Marsh Title & Escrow', 'Hard money: Shoreline Capital, 10.5%', 0, 'Closed in 21 days. Points: 2.'),
   ('a1000000-0000-4000-8000-000000000003', 'purchase', 395000, '2025-09-09', 'Marsh Title & Escrow', 'Cash', 0, null),
   ('a1000000-0000-4000-8000-000000000003', 'sale', 734000, '2026-03-02', 'Marsh Title & Escrow', null, 18350, 'Sold $9k over ask, 5% total commission split.');
 
@@ -131,12 +131,12 @@ insert into public.payments
   (stripe_session_id, stripe_payment_intent_id, lead_id, amount_cents, currency, plan_terms, status, description)
 select
   'cs_test_seed_0001', 'pi_test_seed_0001', l.id, 500000, 'usd',
-  'one-time deposit', 'succeeded', 'Design deposit — Beltran kitchen'
+  'one-time deposit', 'succeeded', 'Design deposit for the Beltran kitchen'
 from public.leads l where l.email = 'ana.b@example.com';
 
 insert into public.payments
   (stripe_session_id, stripe_subscription_id, lead_id, amount_cents, currency, plan_terms, status, description)
 select
   'cs_test_seed_0002', 'sub_test_seed_0002', l.id, 250000, 'usd',
-  '6 monthly installments', 'active', 'Payment plan — Rosen flip partnership retainer'
+  '6 monthly installments', 'active', 'Payment plan for the Rosen flip partnership retainer'
 from public.leads l where l.email = 'mrosen@example.com';

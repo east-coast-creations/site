@@ -86,7 +86,7 @@ export default function LeadsPage() {
       .update({ status })
       .eq("id", id);
     if (updateError) {
-      setError("Couldn't move the lead — your change was not saved.");
+      setError("Couldn't move the lead. Your change was not saved.");
     }
   }
 
@@ -148,7 +148,7 @@ export default function LeadsPage() {
 
       {paymentLead && (
         <PaymentLinkForm
-          title={`Payment link — ${paymentLead.name}`}
+          title={`Payment link · ${paymentLead.name}`}
           leadId={paymentLead.id}
           defaultEmail={paymentLead.email ?? ""}
           onClose={() => setPaymentLead(null)}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SERVICES } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services — Renovation, Kitchen & Bath, Additions, Flips",
+  title: "Services: Renovation, Kitchen & Bath, Additions, Flips",
   description:
     "Full home renovation, kitchen and bath remodeling, additions, and whole-home flips in Palm Beach County. Design-build delivery from permits to punch list.",
   alternates: { canonical: "/services/" },
@@ -29,7 +29,7 @@ const DETAILS: Record<string, string[]> = {
     "Seamless matching of existing rooflines and finishes",
   ],
   "whole-home-flips": [
-    "We buy tired properties in great locations — direct, no fees",
+    "We buy tired properties in great locations, direct and fee-free",
     "Investor partnerships with transparent budgets and draws",
     "In-house design standard that consistently beats appraisal",
     "Sold-property track record available on request",
@@ -47,7 +47,7 @@ export default function ServicesPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
             One team owns your project from first sketch to final walkthrough.
-            No handoffs between designer, contractor, and permit runner — and
+            No handoffs between designer, contractor, and permit runner, and
             no surprises in the budget.
           </p>
         </div>

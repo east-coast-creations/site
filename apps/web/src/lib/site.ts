@@ -29,11 +29,11 @@ export const BRAND_LINES = [
 ] as const;
 
 export const NAV_LINKS = [
-  { href: "/", label: "Home" },
   { href: "/portfolio/", label: "Portfolio" },
   { href: "/services/", label: "Services" },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
+  { href: "/pay/", label: "Pay" },
 ] as const;
 
 export const SERVICES = [
@@ -41,7 +41,7 @@ export const SERVICES = [
     slug: "full-renovation",
     title: "Full Renovation",
     blurb:
-      "Whole-home transformations managed end to end — architecture, permitting, construction, and finish selection under one roof.",
+      "Whole-home transformations managed end to end: architecture, permitting, construction, and finish selection under one roof.",
   },
   {
     slug: "kitchen-bath",
@@ -59,6 +59,6 @@ export const SERVICES = [
     slug: "whole-home-flips",
     title: "Whole-Home Flips",
     blurb:
-      "We acquire, reimagine, and resell distinctive properties — and partner with investors who want a proven local operator.",
+      "We acquire, reimagine, and resell distinctive properties, and partner with investors who want a proven local operator.",
   },
 ] as const;

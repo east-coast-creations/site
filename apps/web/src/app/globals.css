@@ -5,7 +5,7 @@
 /* ---------------------------------------------------------------------------
  * Brand tokens (RGB channels for Tailwind alpha support).
  * Default = East Coast Creations. Future sections opt in with
- * <section data-brand="homes"> or a layout-level attribute — components
+ * <section data-brand="homes"> or a layout-level attribute; components
  * built on the token colors restyle automatically.
  * ------------------------------------------------------------------------ */
 :root,

@@ -89,7 +89,7 @@ export function LeadForm({ source = "website" }: { source?: string }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      {/* Honeypot field — hidden from humans, dropped by validation if filled */}
+      {/* Honeypot field: hidden from humans, dropped by validation if filled */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="company_website">Company website</label>
         <input id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />

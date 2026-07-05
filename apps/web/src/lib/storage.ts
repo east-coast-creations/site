@@ -4,9 +4,9 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /**
  * Resolve a photos row's storage_path to a displayable URL. Three forms:
- *   - full https URL (external imagery) — used as-is
- *   - "/images/..." or "/media/..." — bundled site asset (demo/seed content)
- *   - anything else — a path inside the public "photos" storage bucket
+ *   - full https URL (external imagery): used as-is
+ *   - "/images/..." or "/media/...": bundled site asset (demo/seed content)
+ *   - anything else: a path inside the public "photos" storage bucket
  */
 export function photoUrl(storagePath: string): string {
   if (storagePath.startsWith("http://") || storagePath.startsWith("https://")) {

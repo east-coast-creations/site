@@ -18,11 +18,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BRAND.name} — Luxury Home Renovation, Palm Beach County`,
+    default: `${BRAND.name} | Luxury Home Renovation, Palm Beach County`,
     template: `%s | ${BRAND.name}`,
   },
   description:
-    "Luxury home renovation, design-build remodeling, and house flipping across Palm Beach County — West Palm Beach, Jupiter, Boca Raton, Delray Beach, and Palm Beach Gardens.",
+    "Luxury home renovation, design-build remodeling, and house flipping across Palm Beach County: West Palm Beach, Jupiter, Boca Raton, Delray Beach, and Palm Beach Gardens.",
   keywords: [
     "luxury home renovation Palm Beach County",
     "home remodeling West Palm Beach",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: BRAND.name,
-    title: `${BRAND.name} — Luxury Home Renovation, Palm Beach County`,
+    title: `${BRAND.name} | Luxury Home Renovation, Palm Beach County`,
     description: BRAND.tagline,
     url: SITE_URL,
     images: [{ url: "/og.svg", width: 1200, height: 630, alt: BRAND.name }],

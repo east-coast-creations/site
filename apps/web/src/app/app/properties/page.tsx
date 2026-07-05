@@ -50,14 +50,14 @@ export default function PropertiesPage() {
       .from("properties")
       .update(changes)
       .eq("id", id);
-    if (updateError) setError("A change failed to save — refresh before continuing.");
+    if (updateError) setError("A change failed to save. Refresh before continuing.");
   }
 
   async function addProperty() {
     setAdding(true);
     const { data, error: insertError } = await supabase
       .from("properties")
-      .insert({ address: "New property — edit me", status: "scouting" })
+      .insert({ address: "New property (edit me)", status: "scouting" })
       .select()
       .single();
     setAdding(false);
@@ -131,7 +131,7 @@ export default function PropertiesPage() {
                     <EditableCell
                       type="number"
                       value={money(row[field])}
-                      placeholder="—"
+                      placeholder="–"
                       onSave={(v) => patch(row.id, { [field]: parseMoney(v) })}
                     />
                   </td>

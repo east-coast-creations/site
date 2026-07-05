@@ -121,7 +121,7 @@ export default function PhotosPage() {
     ]);
     setPublishing(false);
     if (photoRes.error || projectRes.error) {
-      setError("Publishing failed — try again.");
+      setError("Publishing failed. Try again.");
       return;
     }
     await loadAll();
@@ -275,7 +275,7 @@ export default function PhotosPage() {
       <Card
         title={
           selectedProject
-            ? `${selectedProject.title} — ${projectPhotos.length} photos`
+            ? `${selectedProject.title} · ${projectPhotos.length} photos`
             : "Photos"
         }
         actions={

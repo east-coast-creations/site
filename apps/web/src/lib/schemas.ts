@@ -36,7 +36,7 @@ export const leadSchema = z
     project_type: z.enum(PROJECT_TYPES),
     budget_range: z.enum(BUDGET_RANGES),
     message: z.string().trim().max(2000, "Message is too long").optional(),
-    // Honeypot — must stay empty. Bots that fill it are silently dropped.
+    // Honeypot: must stay empty. Bots that fill it are silently dropped.
     company_website: z.literal("").or(z.undefined()),
   })
   .refine((data) => Boolean(data.email) || Boolean(data.phone), {

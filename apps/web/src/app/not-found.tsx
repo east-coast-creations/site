@@ -7,7 +7,7 @@ export default function NotFound() {
         <p className="eyebrow mb-4">404</p>
         <h1 className="font-display text-4xl">This page doesn't exist.</h1>
         <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-          The address may have changed — much like the homes we renovate.
+          The address may have changed, much like the homes we renovate.
         </p>
         <div className="mt-8 flex justify-center gap-4">
           <Link href="/" className="btn-primary">

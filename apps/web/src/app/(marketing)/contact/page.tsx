@@ -3,7 +3,7 @@ import { BRAND } from "@/lib/site";
 import { LeadForm } from "@/components/marketing/LeadForm";
 
 export const metadata: Metadata = {
-  title: "Contact — Request a Consultation",
+  title: "Contact Us",
   description:
     "Request a renovation consultation in Palm Beach County. East Coast Creations serves West Palm Beach, Jupiter, Boca Raton, Delray Beach, and Palm Beach Gardens.",
   alternates: { canonical: "/contact/" },
@@ -20,7 +20,7 @@ export default function ContactPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
             Share a few details about your project and we'll respond within one
-            business day — usually sooner.
+            business day, usually sooner.
           </p>
         </div>
       </section>
@@ -40,12 +40,12 @@ export default function ContactPage() {
               <div>
                 <p className="eyebrow mb-2">Service Area</p>
                 <p className="text-sm leading-relaxed text-ink-soft">
-                  {BRAND.areaServed.join(" · ")} — and neighboring Palm Beach
+                  {BRAND.areaServed.join(" · ")}, and neighboring Palm Beach
                   County communities.
                 </p>
               </div>
               <div className="border border-line bg-parchment p-6 text-sm leading-relaxed text-ink-soft">
-                Selling a tired property? We buy directly — no listing fees, no
+                Selling a tired property? We buy directly: no listing fees, no
                 staging, close on your timeline. Mention the address in your
                 message.
               </div>

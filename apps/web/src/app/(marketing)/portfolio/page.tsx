@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PortfolioGallery } from "@/components/marketing/PortfolioGallery";
 
 export const metadata: Metadata = {
-  title: "Portfolio — Luxury Renovations & Finished Work",
+  title: "Portfolio of Luxury Renovations & Finished Work",
   description:
     "Finished luxury renovation work and design concepts across Palm Beach County: West Palm Beach, Jupiter, Boca Raton, Delray Beach, and Palm Beach Gardens.",
   alternates: { canonical: "/portfolio/" },
@@ -19,7 +19,7 @@ export default function PortfolioPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
             We only show the after. Every project below is tagged with its true
-            status — renderings and design concepts are marked as such, and the
+            status. Renderings and design concepts are marked as such, and the
             badge flips to Completed when the real photography replaces them.
           </p>
         </div>

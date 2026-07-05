@@ -21,10 +21,7 @@ export function Header() {
 
         <nav className="hidden items-center gap-10 md:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href.replace(/\/$/, ""));
+            const active = pathname.startsWith(link.href.replace(/\/$/, ""));
             return (
               <Link
                 key={link.href}
@@ -38,8 +35,8 @@ export function Header() {
               </Link>
             );
           })}
-          <Link href="/contact/" className="btn-primary !px-5 !py-2.5">
-            Request Consultation
+          <Link href="/schedule/" className="btn-primary !px-5 !py-2.5">
+            Schedule
           </Link>
         </nav>
 
