@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+ * Brand tokens (RGB channels for Tailwind alpha support).
+ * Default = East Coast Creations. Future sections opt in with
+ * <section data-brand="homes"> or a layout-level attribute — components
+ * built on the token colors restyle automatically.
+ * ------------------------------------------------------------------------ */
+:root,
+[data-brand="creations"] {
+  --c-cream: 250 247 242; /* warm white */
+  --c-parchment: 243 238 229;
+  --c-ink: 28 26 23; /* deep charcoal */
+  --c-ink-soft: 92 86 76;
+  --c-accent: 173 145 89; /* muted gold */
+  --c-accent-soft: 231 220 199;
+  --c-line: 224 216 203;
+}
+
+/* Reserved for East Coast Homes (rentals) */
+[data-brand="homes"] {
+  --c-accent: 122 143 122; /* sage */
+  --c-accent-soft: 216 226 216;
+}
+
+/* Reserved for East Coast Cars (auto wholesale) */
+[data-brand="cars"] {
+  --c-accent: 96 114 138; /* steel blue */
+  --c-accent-soft: 209 218 229;
+}
+
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+}
+
+::selection {
+  @apply bg-accent/25;
+}
+
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-content px-6 sm:px-10;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-luxe text-accent;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-ink px-7 py-3.5 text-sm font-medium tracking-wide text-cream transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border border-ink/20 px-7 py-3.5 text-sm font-medium tracking-wide text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-soft;
+  }
+  .field-input {
+    @apply w-full border border-line bg-white/70 px-4 py-3 text-sm text-ink placeholder:text-ink-soft/50 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-red-700;
+  }
+}

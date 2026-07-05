@@ -1,0 +1,44 @@
+# Supabase CLI configuration.
+# project_id is used for local development; `supabase link` associates the
+# hosted project.
+project_id = "east-coast-creations"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+# Update to the production URL after DNS is configured.
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["https://localhost:3000", "http://localhost:3000/app/"]
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+# --- Edge functions -------------------------------------------------------
+# create-checkout requires a logged-in internal user (JWT verified at gateway,
+# allowlist re-checked inside the function).
+[functions.create-checkout]
+verify_jwt = true
+
+# Stripe calls this with its own signature scheme, not a Supabase JWT.
+[functions.stripe-webhook]
+verify_jwt = false
+
+# Called from the public contact form (anonymous visitors).
+[functions.notify-lead]
+verify_jwt = false
