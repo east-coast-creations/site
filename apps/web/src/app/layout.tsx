@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     title: `${BRAND.name} | Luxury Home Renovation, Palm Beach County`,
     description: BRAND.tagline,
     url: SITE_URL,
-    images: [{ url: "/og.svg", width: 1200, height: 630, alt: BRAND.name }],
   },
   twitter: {
     card: "summary_large_image",

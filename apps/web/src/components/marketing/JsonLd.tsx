@@ -15,7 +15,8 @@ export function LocalBusinessJsonLd() {
     url: SITE_URL,
     telephone: BRAND.phone,
     email: BRAND.email,
-    image: `${SITE_URL}/og.svg`,
+    image: `${SITE_URL}/opengraph-image.png`,
+    logo: `${SITE_URL}/icon.png`,
     priceRange: "$$$",
     address: {
       "@type": "PostalAddress",

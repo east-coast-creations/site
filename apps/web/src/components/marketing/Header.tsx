@@ -13,10 +13,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur">
       <div className="container-luxe flex h-20 items-center justify-between">
-        <Link href="/" className="group" aria-label={`${BRAND.name} home`}>
-          <span className="font-display text-xl tracking-wide sm:text-2xl">
-            East Coast <span className="italic text-accent">Creations</span>
-          </span>
+        <Link href="/" aria-label={`${BRAND.name} home`}>
+          {/* Master logo is white artwork; recolor to ink for the light header. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt={BRAND.name}
+            className="h-12 w-auto [filter:brightness(0)] sm:h-14"
+          />
         </Link>
 
         <nav className="hidden items-center gap-10 md:flex" aria-label="Primary">
