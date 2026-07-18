@@ -195,20 +195,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials placeholder */}
-      <section className="border-y border-line bg-ink py-24 text-cream">
-        <div className="container-luxe text-center">
-          <p className="eyebrow mb-6">Client Voices</p>
-          <blockquote className="mx-auto max-w-3xl font-display text-2xl italic leading-relaxed sm:text-3xl">
-            “Client testimonials will appear here as projects complete. We
-            never publish reviews we haven't earned.”
-          </blockquote>
-          <p className="mt-6 text-xs uppercase tracking-luxe text-cream/50">
-            East Coast Creations · Palm Beach County
-          </p>
-        </div>
-      </section>
-
       {/* Contact form */}
       <section className="scroll-mt-24 py-24" id="contact">
         <div className="container-luxe grid gap-12 lg:grid-cols-[2fr,3fr]">
