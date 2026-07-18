@@ -205,7 +205,7 @@ export function PortfolioGallery({ limit }: { limit?: number }) {
           No projects in this category yet. New work is published regularly.
         </p>
       ) : (
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
           {visible.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
