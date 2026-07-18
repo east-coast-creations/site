@@ -4,8 +4,6 @@ export const PROJECT_TYPES = [
   "Full Renovation",
   "Kitchen & Bath",
   "Addition",
-  "Whole-Home Flip",
-  "Flip Partnership",
   "Other",
 ] as const;
 

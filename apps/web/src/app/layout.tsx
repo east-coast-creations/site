@@ -22,11 +22,11 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND.name}`,
   },
   description:
-    "Luxury home renovation, design-build remodeling, and house flipping across Palm Beach County: West Palm Beach, Jupiter, Boca Raton, Delray Beach, and Palm Beach Gardens.",
+    "Luxury home renovation and design-build remodeling across Palm Beach County: West Palm Beach, Jupiter, Boca Raton, Delray Beach, and Palm Beach Gardens.",
   keywords: [
     "luxury home renovation Palm Beach County",
     "home remodeling West Palm Beach",
-    "house flipping Florida",
+    "luxury remodeling Florida",
     "design-build Palm Beach",
     "kitchen remodel Jupiter FL",
   ],

@@ -11,7 +11,7 @@ export function LocalBusinessJsonLd() {
     name: BRAND.name,
     legalName: BRAND.legalName,
     description:
-      "Luxury home renovation, design-build remodeling, and whole-home flips in Palm Beach County, Florida.",
+      "Luxury home renovation and design-build remodeling in Palm Beach County, Florida.",
     url: SITE_URL,
     telephone: BRAND.phone,
     email: BRAND.email,
@@ -37,7 +37,6 @@ export function LocalBusinessJsonLd() {
       "Full home renovation",
       "Kitchen and bath remodeling",
       "Home additions",
-      "Whole-home flips",
     ].map((name) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name },

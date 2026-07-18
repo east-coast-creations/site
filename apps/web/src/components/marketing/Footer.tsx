@@ -10,8 +10,8 @@ export function Footer() {
             East Coast <span className="italic text-accent">Creations</span>
           </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/60">
-            {BRAND.tagline}. Design-build renovation and whole-home flips,
-            executed to an uncompromising standard.
+            {BRAND.tagline}. Design-build renovation and remodeling, executed
+            to an uncompromising standard.
           </p>
         </div>
 

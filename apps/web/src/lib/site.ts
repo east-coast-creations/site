@@ -5,7 +5,7 @@ export const SITE_URL = (
 export const BRAND = {
   name: "East Coast Creations",
   legalName: "East Coast Creations LLC",
-  tagline: "Luxury home renovation & flips in Palm Beach County",
+  tagline: "Luxury home renovation in Palm Beach County",
   phone: "(561) 555-0100",
   email: "hello@eastcoastcreations.com",
   areaServed: [
@@ -53,11 +53,5 @@ export const SERVICES = [
     title: "Additions",
     blurb:
       "Primary-suite additions, guest wings, and outdoor living structures engineered for Florida code and hurricane resilience.",
-  },
-  {
-    slug: "whole-home-flips",
-    title: "Whole-Home Flips",
-    blurb:
-      "We acquire, reimagine, and resell distinctive properties, and partner with investors who want a proven local operator.",
   },
 ] as const;

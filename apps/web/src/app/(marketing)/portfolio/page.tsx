@@ -20,7 +20,7 @@ export default function PortfolioPage() {
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
             We only show the after. Every project below is tagged with its true
             status. Renderings and design concepts are marked as such, and the
-            badge flips to Completed when the real photography replaces them.
+            badge switches to Completed when the real photography replaces them.
           </p>
         </div>
       </section>

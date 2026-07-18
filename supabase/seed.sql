@@ -71,7 +71,7 @@ insert into public.projects (id, slug, title, city, summary, scope, status, prop
   ('b2000000-0000-4000-8000-000000000003',
    'banyan-court-estate', 'Banyan Court Estate', 'Delray Beach',
    'A tired 90s estate elevated with quiet-luxury finishes and a resort-caliber backyard.',
-   'Whole-home flip: kitchen and bath remodel, new roof, porcelain-tile living areas, outdoor kitchen.',
+   'Full renovation: kitchen and bath remodel, new roof, porcelain-tile living areas, outdoor kitchen.',
    'design_concept', 'a1000000-0000-4000-8000-000000000003', true, 3);
 
 -- Finished-work media. Paths are keys in the public "photos" storage bucket
@@ -122,7 +122,7 @@ insert into public.leads (source, name, email, phone, city, project_type, budget
   ('website', 'Karen Delgado', 'karen.d@example.com', '561-555-0104', 'Palm Beach Gardens', 'Kitchen & Bath', '$100k–$250k', 'Looking to remodel kitchen and two baths before the holidays.', 'new'),
   ('referral', 'James Okafor', 'j.okafor@example.com', '561-555-0119', 'Boca Raton', 'Full Renovation', '$250k+', 'Referred by Marisol Vega. Whole-home renovation of a 1989 estate.', 'contacted'),
   ('website', 'Sophie Tran', 'sophie.tran@example.com', null, 'Jupiter', 'Addition', '$100k–$250k', 'Considering a primary-suite addition; want design-build.', 'qualified'),
-  ('instagram', 'Mike Rosen', 'mrosen@example.com', '561-555-0186', 'Delray Beach', 'Flip Partnership', '$250k+', 'Capital partner seeking flip JV opportunities in Delray.', 'quoted'),
+  ('instagram', 'Mike Rosen', 'mrosen@example.com', '561-555-0186', 'Delray Beach', 'Full Renovation', '$250k+', 'Capital partner seeking renovation JV opportunities in Delray.', 'quoted'),
   ('website', 'Ana Beltran', 'ana.b@example.com', '561-555-0151', 'West Palm Beach', 'Kitchen & Bath', '$50k–$100k', 'Galley kitchen opening + island. Timeline flexible.', 'won');
 
 -- ---------------------------------------------------------------------------
@@ -139,5 +139,5 @@ insert into public.payments
   (stripe_session_id, stripe_subscription_id, lead_id, amount_cents, currency, plan_terms, status, description)
 select
   'cs_test_seed_0002', 'sub_test_seed_0002', l.id, 250000, 'usd',
-  '6 monthly installments', 'active', 'Payment plan for the Rosen flip partnership retainer'
+  '6 monthly installments', 'active', 'Payment plan for the Rosen partnership retainer'
 from public.leads l where l.email = 'mrosen@example.com';

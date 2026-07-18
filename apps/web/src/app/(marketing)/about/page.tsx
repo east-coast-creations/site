@@ -5,7 +5,7 @@ import { BRAND, BRAND_LINES } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About Our Palm Beach County Renovation Studio",
   description:
-    "East Coast Creations is a family of brands: luxury renovation and flips, rental homes, and auto wholesale, built on craftsmanship and straight talk in Palm Beach County, Florida.",
+    "East Coast Creations is a family of brands: luxury renovation, rental homes, and auto wholesale, built on craftsmanship and straight talk in Palm Beach County, Florida.",
   alternates: { canonical: "/about/" },
 };
 
@@ -32,11 +32,10 @@ export default function AboutPage() {
               most demanding buyers.
             </p>
             <p>
-              Today we operate two ways. For homeowners, we deliver design-build
-              renovations: kitchens, baths, additions, and whole-home
-              transformations. For our own portfolio and our investor partners,
-              we acquire underloved properties, renovate them to our standard,
-              and return them to the market.
+              We work one way, and we work it well: design-build renovations
+              for homeowners across Palm Beach County. Kitchens, baths,
+              additions, and whole-home transformations, each managed end to
+              end by a single team.
             </p>
             <p>
               Every number we publish is real. Every render is labeled a
@@ -53,7 +52,7 @@ export default function AboutPage() {
                   <p className="font-display text-lg">{line.label}</p>
                   <p className="mt-1 text-sm text-ink-soft">
                     {line.key === "creations" &&
-                      "Luxury renovation, design-build, and whole-home flips."}
+                      "Luxury renovation and design-build."}
                     {line.key === "homes" &&
                       "Long-term rentals of properties we've renovated ourselves. Coming soon."}
                     {line.key === "cars" &&

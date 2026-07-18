@@ -134,7 +134,7 @@ export const DEMO_PROJECTS: ProjectWithPhotos[] = [
     summary:
       "A tired 90s estate elevated with quiet-luxury finishes and a resort-caliber backyard.",
     scope:
-      "Whole-home flip: kitchen and bath remodel, new roof, porcelain-tile living areas, outdoor kitchen.",
+      "Full renovation: kitchen and bath remodel, new roof, porcelain-tile living areas, outdoor kitchen.",
     status: "design_concept",
     property_id: null,
     published: true,

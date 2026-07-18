@@ -15,7 +15,7 @@ const STYLES: Record<ProjectStatus, string> = {
 
 /**
  * Honest labeling: pre-completion renders carry a visible "Design Concept"
- * badge; flipping the project's status to completed swaps it automatically.
+ * badge; switching the project's status to completed swaps it automatically.
  */
 export function StatusBadge({ status }: { status: ProjectStatus }) {
   return (

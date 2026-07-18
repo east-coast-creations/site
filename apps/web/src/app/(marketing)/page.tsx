@@ -7,9 +7,9 @@ import { PortfolioGallery } from "@/components/marketing/PortfolioGallery";
 import { LocalBusinessJsonLd } from "@/components/marketing/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Luxury Home Renovation & Flips | Palm Beach County, FL",
+  title: "Luxury Home Renovation | Palm Beach County, FL",
   description:
-    "East Coast Creations delivers luxury home renovation, design-build remodeling, and whole-home flips across West Palm Beach, Jupiter, Boca Raton, Delray Beach, and Palm Beach Gardens.",
+    "East Coast Creations delivers luxury home renovation and design-build remodeling across West Palm Beach, Jupiter, Boca Raton, Delray Beach, and Palm Beach Gardens.",
   alternates: { canonical: "/" },
 };
 
@@ -19,7 +19,6 @@ const SERVICE_IMAGES: Record<string, string> = {
   "full-renovation": bucketUrl("photos", "portfolio/exterior-seabrook.jpg"),
   "kitchen-bath": bucketUrl("photos", "portfolio/kitchen-flamingo.jpg"),
   additions: bucketUrl("photos", "portfolio/living-seabrook.jpg"),
-  "whole-home-flips": bucketUrl("photos", "portfolio/pool-banyan.jpg"),
 };
 
 const QUICK_ACTIONS = [
@@ -63,8 +62,8 @@ export default function HomePage() {
             Where timeless homes begin.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-cream/80 sm:text-lg">
-            Luxury renovation, design-build, and whole-home flips. From tired
-            to timeless, executed without compromise.
+            Luxury renovation and design-build. From tired to timeless,
+            executed without compromise.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
@@ -130,9 +129,9 @@ export default function HomePage() {
         <div className="container-luxe">
           <p className="eyebrow mb-3">What We Do</p>
           <h2 className="font-display text-3xl sm:text-4xl">
-            Four ways we work
+            Three ways we work
           </h2>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((service) => (
               <Link
                 key={service.slug}
@@ -174,8 +173,8 @@ export default function HomePage() {
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-ink-soft sm:text-base">
               From historic El Cid bungalows to Jupiter waterfront estates, we
               know the county's neighborhoods, permitting offices, and buyer
-              expectations block by block. That local depth is why our
-              renovations appraise and our flips sell.
+              expectations block by block. That local depth shows in every
+              renovation we deliver.
             </p>
           </div>
           <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
@@ -206,8 +205,7 @@ export default function HomePage() {
             <p className="mt-5 text-sm leading-relaxed text-ink-soft sm:text-base">
               Leave your details and the best time to reach you. Whether you're
               planning a renovation, weighing a remodel before selling, or
-              exploring a flip partnership, we'll respond within one business
-              day.
+              exploring a partnership, we'll respond within one business day.
             </p>
           </div>
           <LeadForm source="website-home" />
