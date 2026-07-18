@@ -120,7 +120,7 @@ export default function HomePage() {
               Full portfolio →
             </Link>
           </div>
-          <PortfolioGallery limit={2} />
+          <PortfolioGallery limit={4} />
         </div>
       </section>
 

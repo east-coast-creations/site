@@ -6,8 +6,8 @@ export const BRAND = {
   name: "East Coast Creations",
   legalName: "East Coast Creations LLC",
   tagline: "Luxury home renovation in Palm Beach County",
-  phone: "(561) 555-0100",
-  email: "hello@eastcoastcreations.com",
+  phone: "321-426-5337",
+  email: "rwrossgroup@gmail.com",
   areaServed: [
     "West Palm Beach",
     "Jupiter",

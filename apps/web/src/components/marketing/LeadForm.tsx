@@ -112,7 +112,7 @@ export function LeadForm({ source = "website" }: { source?: string }) {
             type="tel"
             className="field-input"
             autoComplete="tel"
-            placeholder="(561) 555-0100"
+            placeholder="Your phone number"
           />
           {errors.phone && <p className="field-error">{errors.phone}</p>}
         </div>

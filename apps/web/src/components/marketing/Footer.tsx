@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND, BRAND_LINES, NAV_LINKS } from "@/lib/site";
+import { BRAND, NAV_LINKS } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -38,24 +38,19 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="eyebrow mb-5">The Family of Brands</p>
+          <p className="eyebrow mb-5">Contact</p>
           <ul className="space-y-3 text-sm text-cream/70">
-            {BRAND_LINES.map((line) => (
-              <li key={line.key}>
-                {line.key === "creations" ? (
-                  <Link href="/" className="hover:text-accent">
-                    {line.label}
-                  </Link>
-                ) : (
-                  <span className="text-cream/40">
-                    {line.label} <span className="text-xs">(coming soon)</span>
-                  </span>
-                )}
-              </li>
-            ))}
+            <li>
+              <a href={`tel:${BRAND.phone}`} className="hover:text-accent">
+                {BRAND.phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${BRAND.email}`} className="hover:text-accent">
+                {BRAND.email}
+              </a>
+            </li>
           </ul>
-          <p className="mt-6 text-sm text-cream/70">{BRAND.phone}</p>
-          <p className="text-sm text-cream/70">{BRAND.email}</p>
         </div>
       </div>
 
