@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND, SERVICES } from "@/lib/site";
+import { bucketUrl } from "@/lib/storage";
 import { LeadForm } from "@/components/marketing/LeadForm";
 import { PortfolioGallery } from "@/components/marketing/PortfolioGallery";
 import { LocalBusinessJsonLd } from "@/components/marketing/JsonLd";
@@ -12,11 +13,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const HERO_IMAGE = bucketUrl("photos", "portfolio/exterior-seabrook.jpg");
+
 const SERVICE_IMAGES: Record<string, string> = {
-  "full-renovation": "/images/exterior-seabrook.jpg",
-  "kitchen-bath": "/images/kitchen-flamingo.jpg",
-  additions: "/images/living-seabrook.jpg",
-  "whole-home-flips": "/images/pool-banyan.jpg",
+  "full-renovation": bucketUrl("photos", "portfolio/exterior-seabrook.jpg"),
+  "kitchen-bath": bucketUrl("photos", "portfolio/kitchen-flamingo.jpg"),
+  additions: bucketUrl("photos", "portfolio/living-seabrook.jpg"),
+  "whole-home-flips": bucketUrl("photos", "portfolio/pool-banyan.jpg"),
 };
 
 const QUICK_ACTIONS = [
@@ -46,7 +49,7 @@ export default function HomePage() {
       <section className="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-ink">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/exterior-seabrook.jpg"
+          src={HERO_IMAGE}
           alt="Coastal modern home in Palm Beach County at dusk"
           className="absolute inset-0 h-full w-full object-cover"
           fetchPriority="high"
@@ -139,7 +142,10 @@ export default function HomePage() {
                 <div className="aspect-[4/5] overflow-hidden bg-line">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={SERVICE_IMAGES[service.slug] ?? "/images/kitchen-flamingo.jpg"}
+                    src={
+                      SERVICE_IMAGES[service.slug] ??
+                      bucketUrl("photos", "portfolio/kitchen-flamingo.jpg")
+                    }
                     alt={service.title}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"

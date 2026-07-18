@@ -2,6 +2,19 @@ import { supabase } from "./supabase";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+// Public base for objects stored in Supabase Storage. Falls back to the
+// project URL so marketing/demo imagery still resolves in a build that was
+// run without env vars set.
+const PUBLIC_STORAGE_BASE = `${
+  process.env.NEXT_PUBLIC_SUPABASE_URL ||
+  "https://sqzcrgzierwbtwzbicpp.supabase.co"
+}/storage/v1/object/public`;
+
+/** Full public URL for an object in a public storage bucket. */
+export function bucketUrl(bucket: string, path: string): string {
+  return `${PUBLIC_STORAGE_BASE}/${bucket}/${path}`;
+}
+
 /**
  * Resolve a photos row's storage_path to a displayable URL. Three forms:
  *   - full https URL (external imagery): used as-is

@@ -1,4 +1,7 @@
 import type { Photo, Project } from "./types";
+import { bucketUrl } from "./storage";
+
+const photo = (file: string) => bucketUrl("photos", `portfolio/${file}`);
 
 /**
  * Demo portfolio shown when Supabase env vars are absent (local preview,
@@ -52,7 +55,7 @@ export const DEMO_PROJECTS: ProjectWithPhotos[] = [
     photos: [
       media(
         "demo-4",
-        "/media/bathroom-reveal.mp4",
+        photo("bathroom-reveal.mp4"),
         "bathroom",
         "Video walkthrough of a completed bathroom renovation",
         1,
@@ -77,14 +80,14 @@ export const DEMO_PROJECTS: ProjectWithPhotos[] = [
     photos: [
       media(
         "demo-1",
-        "/images/kitchen-flamingo.jpg",
+        photo("kitchen-flamingo.jpg"),
         "kitchen",
         "White oak and marble chef's kitchen with brass accents",
         1,
       ),
       media(
         "demo-1",
-        "/images/bath-flamingo.jpg",
+        photo("bath-flamingo.jpg"),
         "primary bath",
         "Spa bath with freestanding tub and honed marble",
         2,
@@ -109,14 +112,14 @@ export const DEMO_PROJECTS: ProjectWithPhotos[] = [
     photos: [
       media(
         "demo-2",
-        "/images/exterior-seabrook.jpg",
+        photo("exterior-seabrook.jpg"),
         "exterior",
         "Coastal modern exterior at golden hour with royal palms",
         1,
       ),
       media(
         "demo-2",
-        "/images/living-seabrook.jpg",
+        photo("living-seabrook.jpg"),
         "living room",
         "Double-height living room opening to the pool",
         2,
@@ -141,14 +144,14 @@ export const DEMO_PROJECTS: ProjectWithPhotos[] = [
     photos: [
       media(
         "demo-3",
-        "/images/pool-banyan.jpg",
+        photo("pool-banyan.jpg"),
         "backyard",
         "Resort-style pool with sun shelf and outdoor kitchen loggia",
         1,
       ),
       media(
         "demo-3",
-        "/images/kitchen-banyan.jpg",
+        photo("kitchen-banyan.jpg"),
         "kitchen",
         "White kitchen with navy island and brass lantern pendants",
         2,

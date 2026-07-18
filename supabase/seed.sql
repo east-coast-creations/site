@@ -74,19 +74,20 @@ insert into public.projects (id, slug, title, city, summary, scope, status, prop
    'Whole-home flip: kitchen and bath remodel, new roof, porcelain-tile living areas, outdoor kitchen.',
    'design_concept', 'a1000000-0000-4000-8000-000000000003', true, 3);
 
--- Finished-work media (site assets; replace with real uploads via /app/photos)
+-- Finished-work media. Paths are keys in the public "photos" storage bucket
+-- (see docs/setup.md for the seed upload); replace with real uploads via /app/photos.
 insert into public.photos (project_id, storage_path, room, stage, pair_group, alt_text, published, sort_order) values
   -- Private Residence: real completed-work video
-  ('b2000000-0000-4000-8000-000000000004', '/media/bathroom-reveal.mp4', 'bathroom', 'after', null, 'Video walkthrough of a completed bathroom renovation', true, 1),
+  ('b2000000-0000-4000-8000-000000000004', 'portfolio/bathroom-reveal.mp4', 'bathroom', 'after', null, 'Video walkthrough of a completed bathroom renovation', true, 1),
   -- Flamingo Drive
-  ('b2000000-0000-4000-8000-000000000001', '/images/kitchen-flamingo.jpg', 'kitchen', 'after', null, 'White oak and marble chef''s kitchen with brass accents', true, 1),
-  ('b2000000-0000-4000-8000-000000000001', '/images/bath-flamingo.jpg', 'primary bath', 'after', null, 'Spa bath with freestanding tub and honed marble', true, 2),
+  ('b2000000-0000-4000-8000-000000000001', 'portfolio/kitchen-flamingo.jpg', 'kitchen', 'after', null, 'White oak and marble chef''s kitchen with brass accents', true, 1),
+  ('b2000000-0000-4000-8000-000000000001', 'portfolio/bath-flamingo.jpg', 'primary bath', 'after', null, 'Spa bath with freestanding tub and honed marble', true, 2),
   -- Seabrook
-  ('b2000000-0000-4000-8000-000000000002', '/images/exterior-seabrook.jpg', 'exterior', 'after', null, 'Coastal modern exterior at golden hour with royal palms', true, 1),
-  ('b2000000-0000-4000-8000-000000000002', '/images/living-seabrook.jpg', 'living room', 'after', null, 'Double-height living room opening to the pool', true, 2),
+  ('b2000000-0000-4000-8000-000000000002', 'portfolio/exterior-seabrook.jpg', 'exterior', 'after', null, 'Coastal modern exterior at golden hour with royal palms', true, 1),
+  ('b2000000-0000-4000-8000-000000000002', 'portfolio/living-seabrook.jpg', 'living room', 'after', null, 'Double-height living room opening to the pool', true, 2),
   -- Banyan Court
-  ('b2000000-0000-4000-8000-000000000003', '/images/pool-banyan.jpg', 'backyard', 'after', null, 'Resort-style pool with sun shelf and outdoor kitchen loggia', true, 1),
-  ('b2000000-0000-4000-8000-000000000003', '/images/kitchen-banyan.jpg', 'kitchen', 'after', null, 'White kitchen with navy island and brass lantern pendants', true, 2);
+  ('b2000000-0000-4000-8000-000000000003', 'portfolio/pool-banyan.jpg', 'backyard', 'after', null, 'Resort-style pool with sun shelf and outdoor kitchen loggia', true, 1),
+  ('b2000000-0000-4000-8000-000000000003', 'portfolio/kitchen-banyan.jpg', 'kitchen', 'after', null, 'White kitchen with navy island and brass lantern pendants', true, 2);
 
 -- ---------------------------------------------------------------------------
 -- Contacts
