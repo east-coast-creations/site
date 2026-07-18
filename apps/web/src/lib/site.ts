@@ -33,7 +33,6 @@ export const NAV_LINKS = [
   { href: "/services/", label: "Services" },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
-  { href: "/pay/", label: "Pay" },
 ] as const;
 
 export const SERVICES = [

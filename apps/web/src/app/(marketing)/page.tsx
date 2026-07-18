@@ -31,9 +31,9 @@ const QUICK_ACTIONS = [
     copy: "Finished work and design concepts across Palm Beach County.",
   },
   {
-    href: "/pay/",
-    title: "Make a Secure Payment",
-    copy: "Deposits and payment plans, handled securely through Stripe.",
+    href: "/contact/",
+    title: "Get in Touch",
+    copy: "Questions about a project or partnership? We respond within one business day.",
   },
 ] as const;
 
@@ -71,10 +71,10 @@ export default function HomePage() {
               Schedule a Consultation
             </Link>
             <Link
-              href="/pay/"
+              href="/portfolio/"
               className="inline-flex items-center justify-center border border-cream/50 px-8 py-4 text-sm font-medium tracking-wide text-cream transition-colors hover:border-accent hover:text-accent-soft"
             >
-              Make a Payment
+              View the Portfolio
             </Link>
           </div>
         </div>
