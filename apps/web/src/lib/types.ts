@@ -179,6 +179,8 @@ export interface Lead {
   name: string;
   email: string | null;
   phone: string | null;
+  address: string | null;
+  preferred_contact_time: string | null;
   city: string | null;
   project_type: string | null;
   budget_range: string | null;

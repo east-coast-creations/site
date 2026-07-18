@@ -14,10 +14,8 @@ interface LeadPayload {
   name: string;
   email?: string;
   phone?: string;
-  city?: string;
-  project_type?: string;
-  budget_range?: string;
-  message?: string;
+  address?: string;
+  preferred_contact_time?: string;
   source?: string;
 }
 
@@ -52,13 +50,11 @@ Deno.serve(async (req) => {
     const rows = (
       [
         ["Name", payload.name],
-        ["Email", payload.email],
         ["Phone", payload.phone],
-        ["City", payload.city],
-        ["Project type", payload.project_type],
-        ["Budget", payload.budget_range],
+        ["Email", payload.email],
+        ["Address", payload.address],
+        ["Preferred time", payload.preferred_contact_time],
         ["Source", payload.source ?? "website"],
-        ["Message", payload.message],
       ] as const
     )
       .filter(([, v]) => Boolean(v))
@@ -77,8 +73,8 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         from: Deno.env.get("LEAD_FROM_EMAIL") ?? "East Coast Creations <onboarding@resend.dev>",
         to: [to],
-        subject: `New lead: ${payload.name} — ${payload.project_type ?? "General inquiry"}`,
-        html: `<h2 style="font-family:Georgia,serif">New website lead</h2><table style="font-family:Arial,sans-serif;font-size:14px">${rows}</table><p style="font-family:Arial,sans-serif;font-size:13px;color:#6b6257">Manage this lead in the internal app → Leads.</p>`,
+        subject: `New contact request: ${payload.name}`,
+        html: `<h2 style="font-family:Georgia,serif">New website contact request</h2><table style="font-family:Arial,sans-serif;font-size:14px">${rows}</table><p style="font-family:Arial,sans-serif;font-size:13px;color:#6b6257">Manage this lead in the internal app → Leads.</p>`,
       }),
     });
 

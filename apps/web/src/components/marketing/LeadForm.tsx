@@ -2,12 +2,7 @@
 
 import { useState } from "react";
 import { supabase, supabaseConfigured, functionsUrl } from "@/lib/supabase";
-import {
-  leadSchema,
-  fieldErrors,
-  PROJECT_TYPES,
-  BUDGET_RANGES,
-} from "@/lib/schemas";
+import { leadSchema, fieldErrors, CONTACT_TIMES } from "@/lib/schemas";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -35,10 +30,8 @@ export function LeadForm({ source = "website" }: { source?: string }) {
       name: parsed.data.name,
       email: parsed.data.email || null,
       phone: parsed.data.phone || null,
-      city: parsed.data.city || null,
-      project_type: parsed.data.project_type,
-      budget_range: parsed.data.budget_range,
-      message: parsed.data.message || null,
+      address: parsed.data.address || null,
+      preferred_contact_time: parsed.data.preferred_contact_time || null,
     };
 
     // Demo mode (no backend configured): accept the submission locally so the
@@ -80,8 +73,8 @@ export function LeadForm({ source = "website" }: { source?: string }) {
       <div className="border border-accent/40 bg-accent-soft/40 p-10 text-center">
         <p className="font-display text-2xl">Thank you.</p>
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-          Your consultation request has been received. A member of our team
-          will reach out within one business day.
+          Your message has been received. A member of our team will reach out
+          within one business day, at your preferred time when possible.
         </p>
       </div>
     );
@@ -110,15 +103,18 @@ export function LeadForm({ source = "website" }: { source?: string }) {
           {errors.name && <p className="field-error">{errors.name}</p>}
         </div>
         <div>
-          <label className="field-label" htmlFor="lead-city">
-            City
+          <label className="field-label" htmlFor="lead-phone">
+            Phone Number
           </label>
           <input
-            id="lead-city"
-            name="city"
+            id="lead-phone"
+            name="phone"
+            type="tel"
             className="field-input"
-            placeholder="West Palm Beach"
+            autoComplete="tel"
+            placeholder="(561) 555-0100"
           />
+          {errors.phone && <p className="field-error">{errors.phone}</p>}
         </div>
         <div>
           <label className="field-label" htmlFor="lead-email">
@@ -135,39 +131,18 @@ export function LeadForm({ source = "website" }: { source?: string }) {
           {errors.email && <p className="field-error">{errors.email}</p>}
         </div>
         <div>
-          <label className="field-label" htmlFor="lead-phone">
-            Phone
+          <label className="field-label" htmlFor="lead-time">
+            Preferred Time to Contact
           </label>
-          <input
-            id="lead-phone"
-            name="phone"
-            type="tel"
+          <select
+            id="lead-time"
+            name="preferred_contact_time"
             className="field-input"
-            autoComplete="tel"
-            placeholder="(561) 555-0100"
-          />
-          {errors.phone && <p className="field-error">{errors.phone}</p>}
-        </div>
-        <div>
-          <label className="field-label" htmlFor="lead-type">
-            Project Type *
-          </label>
-          <select id="lead-type" name="project_type" className="field-input">
-            {PROJECT_TYPES.map((t) => (
+            defaultValue="Anytime"
+          >
+            {CONTACT_TIMES.map((t) => (
               <option key={t} value={t}>
                 {t}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className="field-label" htmlFor="lead-budget">
-            Budget Range *
-          </label>
-          <select id="lead-budget" name="budget_range" className="field-input">
-            {BUDGET_RANGES.map((b) => (
-              <option key={b} value={b}>
-                {b}
               </option>
             ))}
           </select>
@@ -175,18 +150,22 @@ export function LeadForm({ source = "website" }: { source?: string }) {
       </div>
 
       <div>
-        <label className="field-label" htmlFor="lead-message">
-          Tell us about your project
+        <label className="field-label" htmlFor="lead-address">
+          Property Address
         </label>
-        <textarea
-          id="lead-message"
-          name="message"
-          rows={4}
+        <input
+          id="lead-address"
+          name="address"
           className="field-input"
-          placeholder="Scope, timeline, and anything else we should know."
+          autoComplete="street-address"
+          placeholder="123 Ocean Blvd, West Palm Beach, FL"
         />
-        {errors.message && <p className="field-error">{errors.message}</p>}
+        {errors.address && <p className="field-error">{errors.address}</p>}
       </div>
+
+      <p className="text-xs text-ink-soft">
+        Please provide an email or phone number so we can reach you.
+      </p>
 
       {serverError && (
         <p className="border border-red-200 bg-red-50 p-3 text-sm text-red-700">
@@ -199,7 +178,7 @@ export function LeadForm({ source = "website" }: { source?: string }) {
         className="btn-primary w-full sm:w-auto"
         disabled={state === "submitting"}
       >
-        {state === "submitting" ? "Sending…" : "Request Consultation"}
+        {state === "submitting" ? "Sending…" : "Send Message"}
       </button>
     </form>
   );

@@ -17,25 +17,33 @@ export const BUDGET_RANGES = [
   "Not sure yet",
 ] as const;
 
+export const CONTACT_TIMES = [
+  "Morning (8am to 12pm)",
+  "Afternoon (12pm to 5pm)",
+  "Evening (5pm to 8pm)",
+  "Anytime",
+] as const;
+
 export const leadSchema = z
   .object({
     name: z.string().trim().min(2, "Please enter your name"),
-    email: z
-      .string()
-      .trim()
-      .email("Please enter a valid email")
-      .or(z.literal(""))
-      .optional(),
     phone: z
       .string()
       .trim()
       .regex(/^[\d\s()+.-]{7,20}$/, "Please enter a valid phone number")
       .or(z.literal(""))
       .optional(),
-    city: z.string().trim().max(80).optional(),
-    project_type: z.enum(PROJECT_TYPES),
-    budget_range: z.enum(BUDGET_RANGES),
-    message: z.string().trim().max(2000, "Message is too long").optional(),
+    email: z
+      .string()
+      .trim()
+      .email("Please enter a valid email")
+      .or(z.literal(""))
+      .optional(),
+    address: z.string().trim().max(200, "Address is too long").optional(),
+    preferred_contact_time: z
+      .enum(CONTACT_TIMES)
+      .or(z.literal(""))
+      .optional(),
     // Honeypot: must stay empty. Bots that fill it are silently dropped.
     company_website: z.literal("").or(z.undefined()),
   })

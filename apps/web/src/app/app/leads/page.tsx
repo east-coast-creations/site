@@ -27,10 +27,22 @@ function LeadCard({
     >
       <p className="font-medium">{lead.name}</p>
       <p className="mt-0.5 text-xs text-ink-soft">
-        {[lead.project_type, lead.city].filter(Boolean).join(" · ")}
+        {[lead.phone, lead.email].filter(Boolean).join(" · ")}
       </p>
-      {lead.budget_range && (
-        <p className="mt-1 text-xs font-semibold text-accent">{lead.budget_range}</p>
+      {(lead.address || lead.city) && (
+        <p className="mt-1 text-xs text-ink-soft">
+          {[lead.address, lead.city].filter(Boolean).join(" · ")}
+        </p>
+      )}
+      {lead.preferred_contact_time && (
+        <p className="mt-1 text-xs font-semibold text-accent">
+          Prefers: {lead.preferred_contact_time}
+        </p>
+      )}
+      {(lead.project_type || lead.budget_range) && (
+        <p className="mt-1 text-xs text-ink-soft">
+          {[lead.project_type, lead.budget_range].filter(Boolean).join(" · ")}
+        </p>
       )}
       {lead.message && (
         <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-soft">{lead.message}</p>
